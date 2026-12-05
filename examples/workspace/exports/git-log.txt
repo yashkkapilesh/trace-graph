@@ -1,0 +1,31 @@
+commit 7c1e2f9a4b3d5e6f7a8b9c0d1e2f3a4b5c6d7e8f
+Author: Brightdesk Engineering <eng@brightdesk.example>
+Date:   Tue Dec 2 08:20:00 2026 +0000
+
+    perf(reports): read from daily rollups (#57)
+
+    Refs: PLAT-31
+
+commit 3a9d8c7b6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b
+Author: Brightdesk Engineering <eng@brightdesk.example>
+Date:   Mon Nov 24 11:05:00 2026 +0000
+
+    feat(theme): dark theme for dashboards (#55)
+
+    Implements: REQ-6
+
+commit e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3
+Author: Brightdesk Engineering <eng@brightdesk.example>
+Date:   Fri Nov 14 17:45:00 2026 +0000
+
+    fix(reports): round p90 first-response time to whole minutes
+
+    Refs: BD-150
+
+commit 9b8a7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b
+Author: Brightdesk Engineering <eng@brightdesk.example>
+Date:   Fri Nov 7 15:02:11 2026 +0000
+
+    feat(reports): filters and CSV export (#45)
+
+    Implements: REQ-1, REQ-2

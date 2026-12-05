@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:04.000 --> 00:00:09.500
+<v Interviewer>How do you know if a team is falling behind on first replies?
+
+2
+00:00:10.200 --> 00:00:19.800
+<v Priya>Averages hide it. I need the p90 first-response time per team, so I can see which team has the slow outliers.
+
+3
+00:00:20.500 --> 00:00:27.000
+<v Priya>Right now I work out the percentiles for each team in a sheet. It takes an hour every week.
+
+4
+00:00:27.400 --> 00:00:31.000
+<v Interviewer>Thanks, that's really helpful.

@@ -1,0 +1,9 @@
+ID,Team,Title,Description,Status,Priority,Labels,Project,Created,Completed,Parent issue
+BD-141,Brightdesk,Report filters for date range team and tag,"Filters persist in the URL query string. Implements REQ-1.",Done,High,reports,Reports 2.0,2026-10-10,2026-11-06,
+BD-142,Brightdesk,CSV export of the filtered report,"Export button on every report; respects active filters. REQ-2",Done,High,reports,Reports 2.0,2026-10-10,2026-11-07,
+BD-145,Brightdesk,Scheduled weekly report email,"Recipients list, Monday 08:00 workspace time. Implements REQ-3.",Done,Medium,reports;email,Reports 2.0,2026-10-12,2026-11-10,
+BD-150,Brightdesk,First-response time p50/p90 per team,"Percentile chart per team with outlier markers. REQ-4",Done,High,reports;metrics,Reports 2.0,2026-10-13,2026-11-11,
+BD-151,Brightdesk,Read-only share links for reports,"Public link, 30 day expiry. Requested in the exec review. REQ-5",Done,Medium,reports;sharing,Reports 2.0,2026-10-15,2026-11-20,
+BD-160,Brightdesk,Dark theme for dashboards,"Theme toggle and system preference. REQ-6",Done,Low,design,Reports 2.0,2026-10-20,2026-11-24,
+BD-163,Brightdesk,Backlog threshold alerts for team leads,"Notify when the open backlog passes the lead's threshold. REQ-7",In Progress,Medium,alerts,Reports 2.0,2026-10-22,,
+BD-170,Brightdesk,Rename Tags to Labels across the app,"Copy change requested by marketing for consistency with the website.",Done,Low,copy,Reports 2.0,2026-11-02,2026-11-25,

@@ -1,0 +1,21 @@
+# .github/workflows/trace-graph.yml: fail a PR when traceability drops.
+name: Traceability
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Export recent commits for the trace
+        run: git log --no-merges -n 500 > git-log.txt
+      - uses: yashkkapilesh/trace-graph@v0.1.0   # pin to a commit SHA in production
+        id: trace
+        with:
+          paths: "docs research exports tests CHANGELOG.md git-log.txt"
+          fail-under: "75"
+      - run: echo "Traceability ${{ steps.trace.outputs.traceability }}%, ${{ steps.trace.outputs.gaps }} gaps"

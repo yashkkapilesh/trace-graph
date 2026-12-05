@@ -1,0 +1,84 @@
+trace-graph  Brightdesk Reports 2.0  (11 files)
+
+4 of 9 features trace from quote to release
+43 of 54 stations on the 9 lines of “Brightdesk Reports 2.0” are linked. 2
+features have no customer evidence, 1 shipped untested, 1 is not built, 1 was
+never ticketed and 1 is not released.
+
+  Stations linked              80%
+  Traced end to end            4/9
+  Gaps to close                 11
+  Links inferred              7/42
+
+                                    Quote  Req    Ticket    PR     Test  Release
+  REQ-1 Filter any report by date…  ●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●
+  REQ-2 Export the filtered repor…  ●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●
+  REQ-3 Schedule a weekly report…   ●═══════●━━━━━━━●━━━━━━━●═══════●━━━━━━━●
+  REQ-4 Show first-response time…   ●═══════●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●
+  REQ-5 Share a read-only report…   ○┄┄┄┄┄┄┄●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━●
+  REQ-6 Offer a dark theme for da…  ●═══════●━━━━━━━●━━━━━━━●┄┄┄┄┄┄┄○┄┄┄┄┄┄┄●
+  REQ-7 Alert the team lead         ●═══════●━━━━━━━●┄┄┄┄┄┄┄○┄┄┄┄┄┄┄○┄┄┄┄┄┄┄○
+  REQ-8 Export any report as a PDF  ●═══════●┄┄┄┄┄┄┄○┄┄┄┄┄┄┄○┄┄┄┄┄┄┄○┄┄┄┄┄┄┄○
+  NFR-1 Load any report in under…   ○┄┄┄┄┄┄┄●━━━━━━━●━━━━━━━●═══════●┄┄┄┄┄┄┄○
+                                    ━ id link  ═ inferred  ┄ missing
+
+Gaps to close (11)
+
+  Requirements with no customer evidence
+    REQ-5     Has no quote, call or research note behind it.
+              docs/prd-reports-2.md:20
+    NFR-1     Has no quote, call or research note behind it.
+              docs/prd-reports-2.md:25
+              Fix: Link the interview, call or data that motivated it (an
+              “Evidence: notes.md:12” line under the requirement), or label it a
+              bet.
+
+  Specified but never ticketed
+    REQ-8     Stops at the spec: no ticket, PR, test or release.
+              docs/prd-reports-2.md:24
+              Fix: Create a ticket that mentions the requirement id, or move it
+              out of scope.
+
+  Ticketed but not built
+    REQ-7     Stops at the ticket: no PR or commit yet.
+              docs/prd-reports-2.md:23
+              Fix: Mention the ticket key in the PR description or a commit
+              trailer (“Refs: BD-163”).
+
+  Built but not tested
+    REQ-6     Shipped without a linked test.
+              docs/prd-reports-2.md:22
+              Fix: Add a test that names the requirement or ticket in a comment,
+              docstring or tag (“# covers: REQ-6”).
+
+  Built but not released
+    NFR-1     Is built and tested but not in any release.
+              docs/prd-reports-2.md:25
+              Fix: Add the PR number to the changelog entry of the release that
+              ships it.
+
+  Work with no requirement
+    BD-170    “Rename Tags to Labels across the app” is not traced to any
+              requirement. It led to #58.
+              exports/linear-issues.csv:9
+    PLAT-33   “Upgrade the charting library” is not traced to any requirement.
+              exports/jira-platform.csv:3
+              Fix: Link the ticket to the requirement it serves, or add the
+              requirement it implies to the spec.
+
+  Changes with no ticket
+    #59       “chore: speed up CI cache” has no ticket or requirement.
+              exports/github-pulls.json:8
+              Fix: Mention a ticket or requirement in the PR description.
+
+  Evidence nobody acted on
+    Marco L13 “Honestly I'd love to see CSAT next to response time on one
+              screen, per agent.” Closest requirement REQ-4 (similarity 0.07).
+              research/interview-07-marco.md:13
+    Priya L13 “Right now I work out the percentiles for each team in a sheet. It
+              takes an hour every week.” Closest requirement REQ-4 (similarity
+              0.18).
+              research/support-call-2026-10-02.vtt:13
+              Fix: Decide: write a requirement for it, or note why not.
+
+Why does a feature exist?  trace-graph why "export button"

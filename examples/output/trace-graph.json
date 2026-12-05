@@ -1,0 +1,1533 @@
+{
+  "tool": "trace-graph",
+  "version": "0.1.0",
+  "project": "Brightdesk Reports 2.0",
+  "finding": "4 of 9 features trace from quote to release",
+  "context": "43 of 54 stations on the 9 lines of “Brightdesk Reports 2.0” are linked. 2 features have no customer evidence, 1 shipped untested, 1 is not built, 1 was never ticketed and 1 is not released.",
+  "score": {
+    "traceability": 79.6,
+    "lines": 9,
+    "complete_lines": 4,
+    "stations_present": 43,
+    "stations_total": 54,
+    "gaps": 11,
+    "links": 42,
+    "inferred_links": 7,
+    "nodes": 45
+  },
+  "lines": [
+    {
+      "id": "REQ-1",
+      "title": "Filter any report by date range, team and tag, and keep the filters in the URL",
+      "source": "docs/prd-reports-2.md:13",
+      "complete": true,
+      "present": 6,
+      "missing": [],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-03-dana.md:9"
+          ],
+          "inferred": false
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-1"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-141"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#45"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/test_reports.py::test_filters_persist_in_url"
+          ],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [
+            "v2.4.0"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-2",
+      "title": "Export the filtered report as a CSV file that respects the active filters",
+      "source": "docs/prd-reports-2.md:15",
+      "complete": true,
+      "present": 6,
+      "missing": [],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-03-dana.md:9"
+          ],
+          "inferred": false
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-2"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-142"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#45"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/test_reports.py::test_export_csv_respects_filters"
+          ],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [
+            "v2.4.0"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-3",
+      "title": "Schedule a weekly report email to a list of recipients, sent Monday 08:00 in the workspace time zone",
+      "source": "docs/prd-reports-2.md:17",
+      "complete": true,
+      "present": 6,
+      "missing": [],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-07-marco.md:7"
+          ],
+          "inferred": true
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-3"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-145"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#48"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/test_reports.py::test_weekly_report_email_sends_to_all_recipients"
+          ],
+          "inferred": true
+        },
+        "release": {
+          "nodes": [
+            "v2.4.0"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-4",
+      "title": "Show first-response time percentiles (p50 and p90) per team, with outliers marked",
+      "source": "docs/prd-reports-2.md:19",
+      "complete": true,
+      "present": 6,
+      "missing": [],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/support-call-2026-10-02.vtt:9"
+          ],
+          "inferred": true
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-4"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-150"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#51",
+            "c:e4f5a6b7c8d9"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/test_reports.py::test_first_response_p90_per_team"
+          ],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [
+            "v2.4.0"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-5",
+      "title": "Share a read-only report link with people outside the workspace",
+      "source": "docs/prd-reports-2.md:20",
+      "complete": false,
+      "present": 5,
+      "missing": [
+        "quote"
+      ],
+      "stations": {
+        "quote": {
+          "nodes": [],
+          "inferred": false
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-5"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-151"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#53"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/features/sharing.feature::A share link expires after 30 days",
+            "T:tests/features/sharing.feature::An outside viewer opens a shared report"
+          ],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [
+            "v2.4.1"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-6",
+      "title": "Offer a dark theme for dashboards and reports",
+      "source": "docs/prd-reports-2.md:22",
+      "complete": false,
+      "present": 5,
+      "missing": [
+        "test"
+      ],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-03-dana.md:13"
+          ],
+          "inferred": true
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-6"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-160"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#55"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [
+            "v2.4.1"
+          ],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-7",
+      "title": "Alert the team lead when the open backlog exceeds a threshold they set",
+      "source": "docs/prd-reports-2.md:23",
+      "complete": false,
+      "present": 3,
+      "missing": [
+        "pr",
+        "test",
+        "release"
+      ],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-03-dana.md:17"
+          ],
+          "inferred": true
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-7"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "BD-163"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "REQ-8",
+      "title": "Export any report as a PDF with the workspace logo",
+      "source": "docs/prd-reports-2.md:24",
+      "complete": false,
+      "present": 2,
+      "missing": [
+        "ticket",
+        "pr",
+        "test",
+        "release"
+      ],
+      "stations": {
+        "quote": {
+          "nodes": [
+            "Q:research/interview-07-marco.md:9"
+          ],
+          "inferred": true
+        },
+        "requirement": {
+          "nodes": [
+            "REQ-8"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [],
+          "inferred": false
+        },
+        "release": {
+          "nodes": [],
+          "inferred": false
+        }
+      }
+    },
+    {
+      "id": "NFR-1",
+      "title": "Load any report in under 2 seconds for 90 days of ticket data",
+      "source": "docs/prd-reports-2.md:25",
+      "complete": false,
+      "present": 4,
+      "missing": [
+        "quote",
+        "release"
+      ],
+      "stations": {
+        "quote": {
+          "nodes": [],
+          "inferred": false
+        },
+        "requirement": {
+          "nodes": [
+            "NFR-1"
+          ],
+          "inferred": false
+        },
+        "ticket": {
+          "nodes": [
+            "PLAT-31"
+          ],
+          "inferred": false
+        },
+        "pr": {
+          "nodes": [
+            "#57"
+          ],
+          "inferred": false
+        },
+        "test": {
+          "nodes": [
+            "T:tests/test_reports.py::test_report_loads_under_two_seconds_for_90_days"
+          ],
+          "inferred": true
+        },
+        "release": {
+          "nodes": [],
+          "inferred": false
+        }
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "no-evidence",
+      "group": "Requirements with no customer evidence",
+      "node": "REQ-5",
+      "message": "REQ-5 has no quote, call or research note behind it.",
+      "source": "docs/prd-reports-2.md:20",
+      "hint": "",
+      "fix": "Link the interview, call or data that motivated it (an “Evidence: notes.md:12” line under the requirement), or label it a bet."
+    },
+    {
+      "kind": "no-evidence",
+      "group": "Requirements with no customer evidence",
+      "node": "NFR-1",
+      "message": "NFR-1 has no quote, call or research note behind it.",
+      "source": "docs/prd-reports-2.md:25",
+      "hint": "",
+      "fix": "Link the interview, call or data that motivated it (an “Evidence: notes.md:12” line under the requirement), or label it a bet."
+    },
+    {
+      "kind": "no-ticket",
+      "group": "Specified but never ticketed",
+      "node": "REQ-8",
+      "message": "REQ-8 stops at the spec: no ticket, PR, test or release.",
+      "source": "docs/prd-reports-2.md:24",
+      "hint": "",
+      "fix": "Create a ticket that mentions the requirement id, or move it out of scope."
+    },
+    {
+      "kind": "not-built",
+      "group": "Ticketed but not built",
+      "node": "REQ-7",
+      "message": "REQ-7 stops at the ticket: no PR or commit yet.",
+      "source": "docs/prd-reports-2.md:23",
+      "hint": "",
+      "fix": "Mention the ticket key in the PR description or a commit trailer (“Refs: BD-163”)."
+    },
+    {
+      "kind": "untested",
+      "group": "Built but not tested",
+      "node": "REQ-6",
+      "message": "REQ-6 shipped without a linked test.",
+      "source": "docs/prd-reports-2.md:22",
+      "hint": "",
+      "fix": "Add a test that names the requirement or ticket in a comment, docstring or tag (“# covers: REQ-6”)."
+    },
+    {
+      "kind": "unreleased",
+      "group": "Built but not released",
+      "node": "NFR-1",
+      "message": "NFR-1 is built and tested but not in any release.",
+      "source": "docs/prd-reports-2.md:25",
+      "hint": "",
+      "fix": "Add the PR number to the changelog entry of the release that ships it."
+    },
+    {
+      "kind": "unplanned-work",
+      "group": "Work with no requirement",
+      "node": "BD-170",
+      "message": "BD-170 “Rename Tags to Labels across the app” is not traced to any requirement. It led to #58.",
+      "source": "exports/linear-issues.csv:9",
+      "hint": "",
+      "fix": "Link the ticket to the requirement it serves, or add the requirement it implies to the spec."
+    },
+    {
+      "kind": "unplanned-work",
+      "group": "Work with no requirement",
+      "node": "PLAT-33",
+      "message": "PLAT-33 “Upgrade the charting library” is not traced to any requirement.",
+      "source": "exports/jira-platform.csv:3",
+      "hint": "",
+      "fix": "Link the ticket to the requirement it serves, or add the requirement it implies to the spec."
+    },
+    {
+      "kind": "untraced-change",
+      "group": "Changes with no ticket",
+      "node": "#59",
+      "message": "#59 “chore: speed up CI cache” has no ticket or requirement.",
+      "source": "exports/github-pulls.json:8",
+      "hint": "",
+      "fix": "Mention a ticket or requirement in the PR description."
+    },
+    {
+      "kind": "unused-evidence",
+      "group": "Evidence nobody acted on",
+      "node": "Q:research/interview-07-marco.md:13",
+      "message": "Marco L13: “Honestly I'd love to see CSAT next to response time on one screen, per agent.”",
+      "source": "research/interview-07-marco.md:13",
+      "hint": "closest requirement REQ-4 (similarity 0.07)",
+      "fix": "Decide: write a requirement for it, or note why not."
+    },
+    {
+      "kind": "unused-evidence",
+      "group": "Evidence nobody acted on",
+      "node": "Q:research/support-call-2026-10-02.vtt:13",
+      "message": "Priya L13: “Right now I work out the percentiles for each team in a sheet. It takes an hour every week.”",
+      "source": "research/support-call-2026-10-02.vtt:13",
+      "hint": "closest requirement REQ-4 (similarity 0.18)",
+      "fix": "Decide: write a requirement for it, or note why not."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Q:research/interview-03-dana.md:13",
+      "kind": "quote",
+      "label": "Dana L13",
+      "title": "When I put the dashboard on a call, the white screen is painful on the evening shift. A dark theme would really help.",
+      "text": "When I put the dashboard on a call, the white screen is painful on the evening shift. A dark theme would really help.",
+      "source": "research/interview-03-dana.md:13",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-03-dana.md",
+        "line_end": 13,
+        "line_start": 13,
+        "short": "Dana L13",
+        "speaker": "Dana"
+      }
+    },
+    {
+      "id": "Q:research/interview-03-dana.md:17",
+      "kind": "quote",
+      "label": "Dana L17",
+      "title": "I only find out the backlog is out of control when someone complains. I want an alert when the open queue passes a threshold I pick.",
+      "text": "I only find out the backlog is out of control when someone complains. I want an alert when the open queue passes a threshold I pick.",
+      "source": "research/interview-03-dana.md:17",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-03-dana.md",
+        "line_end": 17,
+        "line_start": 17,
+        "short": "Dana L17",
+        "speaker": "Dana"
+      }
+    },
+    {
+      "id": "Q:research/interview-03-dana.md:9",
+      "kind": "quote",
+      "label": "Dana L9",
+      "title": "Every Monday I filter the report by team and date range, then copy the table into a spreadsheet so I can export it to the CSV my director wants.",
+      "text": "Every Monday I filter the report by team and date range, then copy the table into a spreadsheet so I can export it to the CSV my director wants.",
+      "source": "research/interview-03-dana.md:9",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-03-dana.md",
+        "line_end": 9,
+        "line_start": 9,
+        "short": "Dana L9",
+        "speaker": "Dana"
+      }
+    },
+    {
+      "id": "Q:research/interview-07-marco.md:13",
+      "kind": "quote",
+      "label": "Marco L13",
+      "title": "Honestly I'd love to see CSAT next to response time on one screen, per agent.",
+      "text": "Honestly I'd love to see CSAT next to response time on one screen, per agent.",
+      "source": "research/interview-07-marco.md:13",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-07-marco.md",
+        "line_end": 13,
+        "line_start": 13,
+        "short": "Marco L13",
+        "speaker": "Marco"
+      }
+    },
+    {
+      "id": "Q:research/interview-07-marco.md:7",
+      "kind": "quote",
+      "label": "Marco L7",
+      "title": "I spend Monday morning building the same report and emailing it to five people. I want the weekly email to just go out by itself to the whole list.",
+      "text": "I spend Monday morning building the same report and emailing it to five people. I want the weekly email to just go out by itself to the whole list.",
+      "source": "research/interview-07-marco.md:7",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-07-marco.md",
+        "line_end": 7,
+        "line_start": 7,
+        "short": "Marco L7",
+        "speaker": "Marco"
+      }
+    },
+    {
+      "id": "Q:research/interview-07-marco.md:9",
+      "kind": "quote",
+      "label": "Marco L9",
+      "title": "Our board pack is a PDF. If I could export the report as a PDF with our logo I would stop screenshotting charts.",
+      "text": "Our board pack is a PDF. If I could export the report as a PDF with our logo I would stop screenshotting charts.",
+      "source": "research/interview-07-marco.md:9",
+      "url": "",
+      "attrs": {
+        "file": "research/interview-07-marco.md",
+        "line_end": 9,
+        "line_start": 9,
+        "short": "Marco L9",
+        "speaker": "Marco"
+      }
+    },
+    {
+      "id": "Q:research/support-call-2026-10-02.vtt:13",
+      "kind": "quote",
+      "label": "Priya L13",
+      "title": "Right now I work out the percentiles for each team in a sheet. It takes an hour every week.",
+      "text": "Right now I work out the percentiles for each team in a sheet. It takes an hour every week.",
+      "source": "research/support-call-2026-10-02.vtt:13",
+      "url": "",
+      "attrs": {
+        "file": "research/support-call-2026-10-02.vtt",
+        "line_end": 13,
+        "line_start": 13,
+        "short": "Priya L13",
+        "speaker": "Priya",
+        "timestamp": "00:00:20.500"
+      }
+    },
+    {
+      "id": "Q:research/support-call-2026-10-02.vtt:9",
+      "kind": "quote",
+      "label": "Priya L9",
+      "title": "Averages hide it. I need the p90 first-response time per team, so I can see which team has the slow outliers.",
+      "text": "Averages hide it. I need the p90 first-response time per team, so I can see which team has the slow outliers.",
+      "source": "research/support-call-2026-10-02.vtt:9",
+      "url": "",
+      "attrs": {
+        "file": "research/support-call-2026-10-02.vtt",
+        "line_end": 9,
+        "line_start": 9,
+        "short": "Priya L9",
+        "speaker": "Priya",
+        "timestamp": "00:00:10.200"
+      }
+    },
+    {
+      "id": "NFR-1",
+      "kind": "requirement",
+      "label": "NFR-1",
+      "title": "Load any report in under 2 seconds for 90 days of ticket data",
+      "text": "NFR-1 Load any report in under 2 seconds for 90 days of ticket data.",
+      "source": "docs/prd-reports-2.md:25",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-1",
+      "kind": "requirement",
+      "label": "REQ-1",
+      "title": "Filter any report by date range, team and tag, and keep the filters in the URL",
+      "text": "REQ-1 Filter any report by date range, team and tag, and keep the filters in the URL.\n  Evidence: interview-03-dana.md:9",
+      "source": "docs/prd-reports-2.md:13",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-2",
+      "kind": "requirement",
+      "label": "REQ-2",
+      "title": "Export the filtered report as a CSV file that respects the active filters",
+      "text": "REQ-2 Export the filtered report as a CSV file that respects the active filters.\n  Evidence: interview-03-dana.md:9",
+      "source": "docs/prd-reports-2.md:15",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-3",
+      "kind": "requirement",
+      "label": "REQ-3",
+      "title": "Schedule a weekly report email to a list of recipients, sent Monday 08:00 in the workspace time zone",
+      "text": "REQ-3 Schedule a weekly report email to a list of recipients, sent Monday 08:00 in the\n  workspace time zone.",
+      "source": "docs/prd-reports-2.md:17",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-4",
+      "kind": "requirement",
+      "label": "REQ-4",
+      "title": "Show first-response time percentiles (p50 and p90) per team, with outliers marked",
+      "text": "REQ-4 Show first-response time percentiles (p50 and p90) per team, with outliers marked.",
+      "source": "docs/prd-reports-2.md:19",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-5",
+      "kind": "requirement",
+      "label": "REQ-5",
+      "title": "Share a read-only report link with people outside the workspace",
+      "text": "REQ-5 Share a read-only report link with people outside the workspace. The link\n  expires after 30 days.",
+      "source": "docs/prd-reports-2.md:20",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-6",
+      "kind": "requirement",
+      "label": "REQ-6",
+      "title": "Offer a dark theme for dashboards and reports",
+      "text": "REQ-6 Offer a dark theme for dashboards and reports.",
+      "source": "docs/prd-reports-2.md:22",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-7",
+      "kind": "requirement",
+      "label": "REQ-7",
+      "title": "Alert the team lead when the open backlog exceeds a threshold they set",
+      "text": "REQ-7 Alert the team lead when the open backlog exceeds a threshold they set.",
+      "source": "docs/prd-reports-2.md:23",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "REQ-8",
+      "kind": "requirement",
+      "label": "REQ-8",
+      "title": "Export any report as a PDF with the workspace logo",
+      "text": "REQ-8 Export any report as a PDF with the workspace logo.",
+      "source": "docs/prd-reports-2.md:24",
+      "url": "",
+      "attrs": {
+        "doc": "PRD: Brightdesk Reports 2.0"
+      }
+    },
+    {
+      "id": "BD-141",
+      "kind": "ticket",
+      "label": "BD-141",
+      "title": "Report filters for date range team and tag",
+      "text": "Report filters for date range team and tag\nFilters persist in the URL query string. Implements REQ-1.",
+      "source": "exports/linear-issues.csv:2",
+      "url": "",
+      "attrs": {
+        "labels": "reports",
+        "priority": "High",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-142",
+      "kind": "ticket",
+      "label": "BD-142",
+      "title": "CSV export of the filtered report",
+      "text": "CSV export of the filtered report\nExport button on every report; respects active filters. REQ-2",
+      "source": "exports/linear-issues.csv:3",
+      "url": "",
+      "attrs": {
+        "labels": "reports",
+        "priority": "High",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-145",
+      "kind": "ticket",
+      "label": "BD-145",
+      "title": "Scheduled weekly report email",
+      "text": "Scheduled weekly report email\nRecipients list, Monday 08:00 workspace time. Implements REQ-3.",
+      "source": "exports/linear-issues.csv:4",
+      "url": "",
+      "attrs": {
+        "labels": "reports;email",
+        "priority": "Medium",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-150",
+      "kind": "ticket",
+      "label": "BD-150",
+      "title": "First-response time p50/p90 per team",
+      "text": "First-response time p50/p90 per team\nPercentile chart per team with outlier markers. REQ-4",
+      "source": "exports/linear-issues.csv:5",
+      "url": "",
+      "attrs": {
+        "labels": "reports;metrics",
+        "priority": "High",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-151",
+      "kind": "ticket",
+      "label": "BD-151",
+      "title": "Read-only share links for reports",
+      "text": "Read-only share links for reports\nPublic link, 30 day expiry. Requested in the exec review. REQ-5",
+      "source": "exports/linear-issues.csv:6",
+      "url": "",
+      "attrs": {
+        "labels": "reports;sharing",
+        "priority": "Medium",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-160",
+      "kind": "ticket",
+      "label": "BD-160",
+      "title": "Dark theme for dashboards",
+      "text": "Dark theme for dashboards\nTheme toggle and system preference. REQ-6",
+      "source": "exports/linear-issues.csv:7",
+      "url": "",
+      "attrs": {
+        "labels": "design",
+        "priority": "Low",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-163",
+      "kind": "ticket",
+      "label": "BD-163",
+      "title": "Backlog threshold alerts for team leads",
+      "text": "Backlog threshold alerts for team leads\nNotify when the open backlog passes the lead's threshold. REQ-7",
+      "source": "exports/linear-issues.csv:8",
+      "url": "",
+      "attrs": {
+        "labels": "alerts",
+        "priority": "Medium",
+        "project": "Reports 2.0",
+        "status": "In Progress",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "BD-170",
+      "kind": "ticket",
+      "label": "BD-170",
+      "title": "Rename Tags to Labels across the app",
+      "text": "Rename Tags to Labels across the app\nCopy change requested by marketing for consistency with the website.",
+      "source": "exports/linear-issues.csv:9",
+      "url": "",
+      "attrs": {
+        "labels": "copy",
+        "priority": "Low",
+        "project": "Reports 2.0",
+        "status": "Done",
+        "team": "Brightdesk"
+      }
+    },
+    {
+      "id": "PLAT-31",
+      "kind": "ticket",
+      "label": "PLAT-31",
+      "title": "Pre-aggregate daily rollups for report queries",
+      "text": "Pre-aggregate daily rollups for report queries\nNeeded for NFR-1: reports must load in under 2 seconds on 90 days of data.",
+      "source": "exports/jira-platform.csv:2",
+      "url": "",
+      "attrs": {
+        "labels": "performance",
+        "status": "Done",
+        "type": "Story"
+      }
+    },
+    {
+      "id": "PLAT-33",
+      "kind": "ticket",
+      "label": "PLAT-33",
+      "title": "Upgrade the charting library",
+      "text": "Upgrade the charting library\nSecurity advisory in the old version.",
+      "source": "exports/jira-platform.csv:3",
+      "url": "",
+      "attrs": {
+        "labels": "dependencies",
+        "status": "Done",
+        "type": "Task"
+      }
+    },
+    {
+      "id": "#45",
+      "kind": "pr",
+      "label": "#45",
+      "title": "Reports: filters and CSV export",
+      "text": "Reports: filters and CSV export\nAdds date range, team and tag filters to every report and an Export CSV button that respects them.\n\nCloses BD-141\nCloses BD-142",
+      "source": "exports/github-pulls.json:1",
+      "url": "https://github.com/brightdesk/app/pull/45",
+      "attrs": {
+        "branch": "reports-filters-export",
+        "commit": "9b8a7c6",
+        "from": "git",
+        "merged": "2026-11-07",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#48",
+      "kind": "pr",
+      "label": "#48",
+      "title": "Scheduled weekly report emails",
+      "text": "Scheduled weekly report emails\nCron job sends the weekly report to the recipient list every Monday at 08:00 workspace time.\n\nFixes BD-145",
+      "source": "exports/github-pulls.json:2",
+      "url": "https://github.com/brightdesk/app/pull/48",
+      "attrs": {
+        "branch": "weekly-report-email",
+        "merged": "2026-11-10",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#51",
+      "kind": "pr",
+      "label": "#51",
+      "title": "First-response time percentiles per team",
+      "text": "First-response time percentiles per team\np50 and p90 first-response time per team, outliers marked on the chart.\n\nResolves BD-150",
+      "source": "exports/github-pulls.json:3",
+      "url": "https://github.com/brightdesk/app/pull/51",
+      "attrs": {
+        "branch": "frt-percentiles",
+        "merged": "2026-11-11",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#53",
+      "kind": "pr",
+      "label": "#53",
+      "title": "Read-only share links",
+      "text": "Read-only share links\nSigned public links for reports, expiring after 30 days.\n\nCloses BD-151",
+      "source": "exports/github-pulls.json:4",
+      "url": "https://github.com/brightdesk/app/pull/53",
+      "attrs": {
+        "branch": "share-links",
+        "merged": "2026-11-20",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#55",
+      "kind": "pr",
+      "label": "#55",
+      "title": "Dark theme for dashboards",
+      "text": "Dark theme for dashboards\nAdds a dark theme with a toggle and follows the system preference.\n\nCloses BD-160",
+      "source": "exports/github-pulls.json:5",
+      "url": "https://github.com/brightdesk/app/pull/55",
+      "attrs": {
+        "branch": "dark-theme",
+        "commit": "3a9d8c7",
+        "from": "git",
+        "merged": "2026-11-24",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#57",
+      "kind": "pr",
+      "label": "#57",
+      "title": "Pre-aggregated daily rollups for report queries",
+      "text": "Pre-aggregated daily rollups for report queries\nReports now read from a daily rollup table. p95 load time on 90 days of data drops from 6.1 s to 1.4 s.\n\nRefs PLAT-31",
+      "source": "exports/github-pulls.json:6",
+      "url": "https://github.com/brightdesk/app/pull/57",
+      "attrs": {
+        "branch": "daily-rollups",
+        "commit": "7c1e2f9",
+        "from": "git",
+        "merged": "2026-12-02",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#58",
+      "kind": "pr",
+      "label": "#58",
+      "title": "Rename Tags to Labels",
+      "text": "Rename Tags to Labels\nCopy change across the app.\n\nCloses BD-170",
+      "source": "exports/github-pulls.json:7",
+      "url": "https://github.com/brightdesk/app/pull/58",
+      "attrs": {
+        "branch": "labels-copy",
+        "merged": "2026-11-25",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "#59",
+      "kind": "pr",
+      "label": "#59",
+      "title": "chore: speed up CI cache",
+      "text": "chore: speed up CI cache\nCaches the node_modules folder between workflow runs.",
+      "source": "exports/github-pulls.json:8",
+      "url": "https://github.com/brightdesk/app/pull/59",
+      "attrs": {
+        "branch": "ci-cache",
+        "merged": "2026-11-26",
+        "state": "merged"
+      }
+    },
+    {
+      "id": "c:e4f5a6b7c8d9",
+      "kind": "pr",
+      "label": "e4f5a6b",
+      "title": "fix(reports): round p90 first-response time to whole minutes",
+      "text": "fix(reports): round p90 first-response time to whole minutes\nRefs: BD-150",
+      "source": "exports/git-log.txt:17",
+      "url": "",
+      "attrs": {
+        "commit": "e4f5a6b",
+        "sub": "commit"
+      }
+    },
+    {
+      "id": "T:tests/features/sharing.feature::A share link expires after 30 days",
+      "kind": "test",
+      "label": "A share link expires after 30 days",
+      "title": "A share link expires after 30 days",
+      "text": "Read-only share links: A share link expires after 30 days\nGiven a share link created 31 days ago\nWhen someone opens the link\nThen they see \"This link has expired\"",
+      "source": "tests/features/sharing.feature:9",
+      "url": "",
+      "attrs": {
+        "file": "tests/features/sharing.feature",
+        "framework": "gherkin",
+        "name": "A share link expires after 30 days"
+      }
+    },
+    {
+      "id": "T:tests/features/sharing.feature::An outside viewer opens a shared report",
+      "kind": "test",
+      "label": "An outside viewer opens a shared report",
+      "title": "An outside viewer opens a shared report",
+      "text": "Read-only share links: An outside viewer opens a shared report\nGiven a report shared with a read-only link\nWhen someone outside the workspace opens the link\nThen they see the report without edit controls",
+      "source": "tests/features/sharing.feature:4",
+      "url": "",
+      "attrs": {
+        "file": "tests/features/sharing.feature",
+        "framework": "gherkin",
+        "name": "An outside viewer opens a shared report"
+      }
+    },
+    {
+      "id": "T:tests/test_reports.py::test_export_csv_respects_filters",
+      "kind": "test",
+      "label": "test_export_csv_respects_filters",
+      "title": "test_export_csv_respects_filters",
+      "text": "test_export_csv_respects_filters\nBD-142",
+      "source": "tests/test_reports.py:10",
+      "url": "",
+      "attrs": {
+        "file": "tests/test_reports.py",
+        "framework": "pytest",
+        "name": "test_export_csv_respects_filters"
+      }
+    },
+    {
+      "id": "T:tests/test_reports.py::test_filters_persist_in_url",
+      "kind": "test",
+      "label": "test_filters_persist_in_url",
+      "title": "test_filters_persist_in_url",
+      "text": "test_filters_persist_in_url\nCovers REQ-1: filters survive a reload.",
+      "source": "tests/test_reports.py:4",
+      "url": "",
+      "attrs": {
+        "file": "tests/test_reports.py",
+        "framework": "pytest",
+        "name": "test_filters_persist_in_url"
+      }
+    },
+    {
+      "id": "T:tests/test_reports.py::test_first_response_p90_per_team",
+      "kind": "test",
+      "label": "test_first_response_p90_per_team",
+      "title": "test_first_response_p90_per_team",
+      "text": "test_first_response_p90_per_team\nVerifies BD-150",
+      "source": "tests/test_reports.py:21",
+      "url": "",
+      "attrs": {
+        "file": "tests/test_reports.py",
+        "framework": "pytest",
+        "name": "test_first_response_p90_per_team"
+      }
+    },
+    {
+      "id": "T:tests/test_reports.py::test_report_loads_under_two_seconds_for_90_days",
+      "kind": "test",
+      "label": "test_report_loads_under_two_seconds_for_90_days",
+      "title": "test_report_loads_under_two_seconds_for_90_days",
+      "text": "test_report_loads_under_two_seconds_for_90_days\n",
+      "source": "tests/test_reports.py:26",
+      "url": "",
+      "attrs": {
+        "file": "tests/test_reports.py",
+        "framework": "pytest",
+        "name": "test_report_loads_under_two_seconds_for_90_days"
+      }
+    },
+    {
+      "id": "T:tests/test_reports.py::test_weekly_report_email_sends_to_all_recipients",
+      "kind": "test",
+      "label": "test_weekly_report_email_sends_to_all_recipients",
+      "title": "test_weekly_report_email_sends_to_all_recipients",
+      "text": "test_weekly_report_email_sends_to_all_recipients\n",
+      "source": "tests/test_reports.py:16",
+      "url": "",
+      "attrs": {
+        "file": "tests/test_reports.py",
+        "framework": "pytest",
+        "name": "test_weekly_report_email_sends_to_all_recipients"
+      }
+    },
+    {
+      "id": "v2.4.0",
+      "kind": "release",
+      "label": "v2.4.0",
+      "title": "v2.4.0 (2026-11-14)",
+      "text": "### Added\n- Filter reports by date range, team and tag (#45)\n- Export the filtered report as CSV (#45)\n- Weekly scheduled report emails (#48)\n- First-response time p50 and p90 per team (#51)",
+      "source": "CHANGELOG.md:13",
+      "url": "",
+      "attrs": {
+        "date": "2026-11-14"
+      }
+    },
+    {
+      "id": "v2.4.1",
+      "kind": "release",
+      "label": "v2.4.1",
+      "title": "v2.4.1 (2026-11-28)",
+      "text": "### Added\n- Read-only share links for reports (#53)\n- Dark theme for dashboards (BD-160, #55)\n\n### Changed\n- \"Tags\" are now called \"Labels\" everywhere (#58)\n- Charting library upgraded (PLAT-33)",
+      "source": "CHANGELOG.md:3",
+      "url": "",
+      "attrs": {
+        "date": "2026-11-28"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "Q:research/interview-03-dana.md:13",
+      "dst": "REQ-6",
+      "method": "lexical",
+      "confidence": 0.32,
+      "evidence": "shared terms: dark, dashboard, theme"
+    },
+    {
+      "src": "Q:research/interview-03-dana.md:17",
+      "dst": "REQ-7",
+      "method": "lexical",
+      "confidence": 0.366,
+      "evidence": "shared terms: alert, backlog, threshold, open"
+    },
+    {
+      "src": "Q:research/interview-03-dana.md:9",
+      "dst": "REQ-1",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "docs/prd-reports-2.md:14"
+    },
+    {
+      "src": "Q:research/interview-03-dana.md:9",
+      "dst": "REQ-2",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "docs/prd-reports-2.md:16"
+    },
+    {
+      "src": "Q:research/interview-07-marco.md:7",
+      "dst": "REQ-3",
+      "method": "lexical",
+      "confidence": 0.285,
+      "evidence": "shared terms: email, list, monday, week"
+    },
+    {
+      "src": "Q:research/interview-07-marco.md:9",
+      "dst": "REQ-8",
+      "method": "lexical",
+      "confidence": 0.561,
+      "evidence": "shared terms: pdf, logo, export, report"
+    },
+    {
+      "src": "Q:research/support-call-2026-10-02.vtt:9",
+      "dst": "REQ-4",
+      "method": "lexical",
+      "confidence": 0.426,
+      "evidence": "shared terms: outlier, first, p90, response"
+    },
+    {
+      "src": "NFR-1",
+      "dst": "PLAT-31",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/jira-platform.csv:2"
+    },
+    {
+      "src": "NFR-1",
+      "dst": "T:tests/test_reports.py::test_report_loads_under_two_seconds_for_90_days",
+      "method": "lexical",
+      "confidence": 0.806,
+      "evidence": "shared terms: 2, second, 90, load"
+    },
+    {
+      "src": "REQ-1",
+      "dst": "#45",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/git-log.txt:26"
+    },
+    {
+      "src": "REQ-1",
+      "dst": "BD-141",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/linear-issues.csv:2"
+    },
+    {
+      "src": "REQ-1",
+      "dst": "T:tests/test_reports.py::test_filters_persist_in_url",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "tests/test_reports.py:4"
+    },
+    {
+      "src": "REQ-2",
+      "dst": "#45",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/git-log.txt:26"
+    },
+    {
+      "src": "REQ-2",
+      "dst": "BD-142",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/linear-issues.csv:3"
+    },
+    {
+      "src": "REQ-3",
+      "dst": "BD-145",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/linear-issues.csv:4"
+    },
+    {
+      "src": "REQ-3",
+      "dst": "T:tests/test_reports.py::test_weekly_report_email_sends_to_all_recipients",
+      "method": "lexical",
+      "confidence": 0.383,
+      "evidence": "shared terms: recipient, email, week, report"
+    },
+    {
+      "src": "REQ-4",
+      "dst": "BD-150",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/linear-issues.csv:5"
+    },
+    {
+      "src": "REQ-5",
+      "dst": "BD-151",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/linear-issues.csv:6"
+    },
+    {
+      "src": "REQ-5",
+      "dst": "T:tests/features/sharing.feature::A share link expires after 30 days",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "tests/features/sharing.feature:9"
+    },
+    {
+      "src": "REQ-5",
+      "dst": "T:tests/features/sharing.feature::An outside viewer opens a shared report",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "tests/features/sharing.feature:4"
+    },
+    {
+      "src": "REQ-6",
+      "dst": "#55",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/git-log.txt:10"
+    },
+    {
+      "src": "REQ-6",
+      "dst": "BD-160",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/linear-issues.csv:7"
+    },
+    {
+      "src": "REQ-7",
+      "dst": "BD-163",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "exports/linear-issues.csv:8"
+    },
+    {
+      "src": "BD-141",
+      "dst": "#45",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:5"
+    },
+    {
+      "src": "BD-142",
+      "dst": "#45",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:6"
+    },
+    {
+      "src": "BD-142",
+      "dst": "T:tests/test_reports.py::test_export_csv_respects_filters",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "tests/test_reports.py:10"
+    },
+    {
+      "src": "BD-145",
+      "dst": "#48",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:6"
+    },
+    {
+      "src": "BD-150",
+      "dst": "#51",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:7"
+    },
+    {
+      "src": "BD-150",
+      "dst": "T:tests/test_reports.py::test_first_response_p90_per_team",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "tests/test_reports.py:21"
+    },
+    {
+      "src": "BD-150",
+      "dst": "c:e4f5a6b7c8d9",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/git-log.txt:18"
+    },
+    {
+      "src": "BD-151",
+      "dst": "#53",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:8"
+    },
+    {
+      "src": "BD-160",
+      "dst": "#55",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:9"
+    },
+    {
+      "src": "BD-160",
+      "dst": "v2.4.1",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:7"
+    },
+    {
+      "src": "BD-170",
+      "dst": "#58",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:11"
+    },
+    {
+      "src": "PLAT-31",
+      "dst": "#57",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/github-pulls.json:10"
+    },
+    {
+      "src": "PLAT-33",
+      "dst": "v2.4.1",
+      "method": "explicit",
+      "confidence": 1.0,
+      "evidence": "exports/jira-platform.csv:3"
+    },
+    {
+      "src": "#45",
+      "dst": "v2.4.0",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:16"
+    },
+    {
+      "src": "#48",
+      "dst": "v2.4.0",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:18"
+    },
+    {
+      "src": "#51",
+      "dst": "v2.4.0",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:19"
+    },
+    {
+      "src": "#53",
+      "dst": "v2.4.1",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:6"
+    },
+    {
+      "src": "#55",
+      "dst": "v2.4.1",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:7"
+    },
+    {
+      "src": "#58",
+      "dst": "v2.4.1",
+      "method": "mention",
+      "confidence": 0.95,
+      "evidence": "CHANGELOG.md:10"
+    }
+  ],
+  "sources": [
+    {
+      "path": "CHANGELOG.md",
+      "parser": "changelog",
+      "items": 2
+    },
+    {
+      "path": "docs/prd-reports-2.md",
+      "parser": "markdown",
+      "items": 9
+    },
+    {
+      "path": "exports/git-log.txt",
+      "parser": "git-log",
+      "items": 4
+    },
+    {
+      "path": "exports/github-pulls.json",
+      "parser": "github",
+      "items": 8
+    },
+    {
+      "path": "exports/jira-platform.csv",
+      "parser": "csv",
+      "items": 2
+    },
+    {
+      "path": "exports/linear-issues.csv",
+      "parser": "csv",
+      "items": 8
+    },
+    {
+      "path": "research/interview-03-dana.md",
+      "parser": "markdown",
+      "items": 3
+    },
+    {
+      "path": "research/interview-07-marco.md",
+      "parser": "markdown",
+      "items": 3
+    },
+    {
+      "path": "research/support-call-2026-10-02.vtt",
+      "parser": "transcript",
+      "items": 2
+    },
+    {
+      "path": "tests/features/sharing.feature",
+      "parser": "tests",
+      "items": 2
+    },
+    {
+      "path": "tests/test_reports.py",
+      "parser": "tests",
+      "items": 5
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Issue key,Summary,Description,Issue Type,Status,Fix Version/s,Labels,Created,Resolved
+PLAT-31,Pre-aggregate daily rollups for report queries,"Needed for NFR-1: reports must load in under 2 seconds on 90 days of data.",Story,Done,,performance,2026-10-14,2026-12-01
+PLAT-33,Upgrade the charting library,"Security advisory in the old version.",Task,Done,2.4.1,dependencies,2026-11-03,2026-11-21

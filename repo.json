@@ -1,0 +1,6 @@
+{
+  "name": "trace-graph",
+  "description": "Why does this feature exist? trace-graph links customer quotes, requirements, Linear/Jira tickets, PRs, tests and releases from your own files into a local SQLite graph, draws every feature as a transit line, flags the gaps, and answers 'why' over MCP. Deterministic, keyless, stdlib Python.",
+  "topics": ["product-management", "traceability", "requirements", "audit", "mcp", "mcp-server", "sqlite", "business-analysis", "linear", "jira", "cli", "python"],
+  "homepage": ""
+}

@@ -1,0 +1,33 @@
+name: Bug report
+description: A wrong link, a missed item, a crash, or something that renders badly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping. Please do not paste confidential specs, tickets or interview notes; a tiny made-up file that reproduces the issue is perfect."
+  - type: input
+    id: version
+    attributes:
+      label: trace-graph version
+      placeholder: "trace-graph --version"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal input and command
+      description: The file(s) (or a few lines of each) and the exact command.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: "e.g. expected BD-12 to link to REQ-3 (it says 'Implements REQ-3'), got an unplanned-work gap."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and Python version

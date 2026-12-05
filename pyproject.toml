@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trace-graph"
+version = "0.1.0"
+description = "Why does this feature exist? Traceability from customer quote to requirement, ticket, PR, test and release, built from your own files into a local SQLite graph, with an MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yashkkapilesh" }]
+keywords = ["traceability", "requirements", "product-management", "audit", "mcp", "sqlite", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/yashkkapilesh/trace-graph"
+Issues = "https://github.com/yashkkapilesh/trace-graph/issues"
+Changelog = "https://github.com/yashkkapilesh/trace-graph/blob/main/CHANGELOG.md"
+
+[project.scripts]
+trace-graph = "trace_graph.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trace_graph"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = ["examples/workspace", "src/trace_graph/demo"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"src/trace_graph/report/card.py" = ["E501"]
+"src/trace_graph/report/html.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["trace_graph"]

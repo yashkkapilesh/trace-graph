@@ -1,0 +1,32 @@
+name: New source or link rule
+description: Propose a new input format (an export from another tool) or a new way to link items
+labels: ["source"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New input format (export from a tool)
+        - New id or reference pattern
+        - New explicit-link keyword or trailer
+        - Similarity matching change
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and export command
+      placeholder: "e.g. Azure DevOps work items CSV, Shortcut JSON, gh api ..."
+  - type: textarea
+    id: sample
+    attributes:
+      label: A small anonymised sample
+      description: The header row and two made-up rows are enough.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Which items should link to which?

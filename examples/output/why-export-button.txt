@@ -1,0 +1,23 @@
+Why does “export button” exist?
+Best match: BD-142 “CSV export of the filtered report” (ticket,
+exports/linear-issues.csv:3)
+
+REQ-2  Export the filtered report as a CSV file that respects the active filters
+  ●  Quote        Dana L9 “Every Monday I filter the report by team and date
+  ┃               range, then copy the table into a spreadsheet so I can export
+  ┃               it to the CSV my director wants.”
+  ┃               research/interview-03-dana.md:9 linked by id
+  ●  Requirement  REQ-2 Export the filtered report as a CSV file that respects
+  ┃               the active filters
+  ┃               docs/prd-reports-2.md:15
+  ●  Ticket       BD-142 CSV export of the filtered report
+  ┃               exports/linear-issues.csv:3
+  ●  PR           #45 Reports: filters and CSV export
+  ┃               exports/github-pulls.json:1
+  ●  Test         test_export_csv_respects_filters
+  ┃               tests/test_reports.py:10
+  ●  Release      v2.4.0 (2026-11-14)
+                  CHANGELOG.md:13
+  6 of 6 stations linked
+
+Other matches: #45, test_export_csv_respects_filters, REQ-8
