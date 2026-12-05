@@ -30,6 +30,7 @@ from .design import (
     plural,
     short_title,
 )
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 MAP_W = 1120
@@ -453,6 +454,7 @@ def _sources(a: Analysis) -> str:
 # --------------------------------------------------------------------------- page
 
 
+@enhance_report
 def render_html(a: Analysis) -> str:
     s = a.score
     title = finding(a)

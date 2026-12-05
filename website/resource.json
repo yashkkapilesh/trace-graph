@@ -1,0 +1,17 @@
+{
+  "id": "trace-graph",
+  "title": "Trace Graph",
+  "category": "business-analysis",
+  "summary": "Follow a feature from customer quote to release.",
+  "useCase": "Link customer quotes, requirements, tickets, pull requests, tests and releases from local files into a SQLite graph; answer why a feature exists and what depends on it.",
+  "output": "A trace graph, evidence routes, missing-link findings, impact/why answers, HTML/JSON/Markdown, SVG and MCP access.",
+  "platform": "Python CLI + MCP server",
+  "type": "tool",
+  "rank": -66,
+  "helpers": [],
+  "image": "assets/tools/trace-graph-900.webp",
+  "imageAlt": "Conceptual editorial cover for Trace Graph.",
+  "repository": "https://github.com/yashkkapilesh/trace-graph",
+  "download": "downloads/tools/trace-graph-source.zip",
+  "page": "resources/trace-graph.html"
+}
